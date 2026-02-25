@@ -129,7 +129,7 @@ CREATE TABLE IF NOT EXISTS lms_content_links (
     INDEX idx_lmslink_type (content_type_id),
     INDEX idx_lmslink_status (status_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-COMMENT='ربط المحتوى التعليمي بالدروس';
+COMMENT='ربط المحتوى التعليمي بالدروس (يعتمد على lesson_preparation من نظام التعليم والدرجات)';
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- القسم 3: ربط الواجبات بالمحتوى
@@ -163,7 +163,7 @@ CREATE TABLE IF NOT EXISTS lms_homework_content (
     
     -- المفاتيح الخارجية
     CONSTRAINT fk_lmshw_homework FOREIGN KEY (homework_id) 
-        REFERENCES homework(id) ON DELETE CASCADE,
+        REFERENCES homeworks(id) ON DELETE CASCADE,
     CONSTRAINT fk_lmshw_type FOREIGN KEY (content_type_id) 
         REFERENCES lookup_lms_content_types(id) ON DELETE RESTRICT,
     CONSTRAINT fk_lmshw_creator FOREIGN KEY (created_by_user_id) 
@@ -172,7 +172,7 @@ CREATE TABLE IF NOT EXISTS lms_homework_content (
     -- الفهارس
     INDEX idx_lmshw_homework (homework_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-COMMENT='ربط محتوى الواجبات';
+COMMENT='ربط محتوى الواجبات (يعتمد على homeworks من نظام التعليم والدرجات)';
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- القسم 4: تتبع مشاهدة الطلاب (اختياري)

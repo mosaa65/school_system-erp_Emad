@@ -69,6 +69,20 @@ INSERT INTO lookup_constraint_types (name_ar, code, applies_to, description) VAL
 ('فترة راحة', 'BREAK_REQUIRED', 'معلم', 'فترة راحة إلزامية'),
 ('عدم انتقال', 'NO_BUILDING_CHANGE', 'معلم', 'منع الانتقال بين المباني في حصص متتالية');
 
+-- جدول أنواع الحصص
+CREATE TABLE IF NOT EXISTS lookup_timetable_slot_types (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL COMMENT 'نوع الحصة',
+    code VARCHAR(30) NOT NULL UNIQUE COMMENT 'رمز النوع',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+COMMENT='أنواع حصص الجدول';
+
+INSERT INTO lookup_timetable_slot_types (name_ar, code) VALUES
+('حصة دراسية', 'ACADEMIC'),
+('حصة نشاط', 'ACTIVITY'),
+('أخرى', 'OTHER');
+
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- القسم 2: إصدارات الجدول (Versioning)
 -- ═══════════════════════════════════════════════════════════════════════════════

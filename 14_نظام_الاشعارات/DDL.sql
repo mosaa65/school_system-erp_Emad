@@ -15,8 +15,25 @@ CREATE TABLE IF NOT EXISTS lookup_notification_channels (
     is_active BOOLEAN DEFAULT TRUE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='قنوات الإرسال';
 
--- ملاحظة: تم نقل جداول Lookup الخاصة بالأنواع والقنوات إلى "البنية المشتركة" (System 01).
+-- جدول أنواع الإشعارات
+CREATE TABLE IF NOT EXISTS lookup_notification_types (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- جدول حالات الإشعارات
+CREATE TABLE IF NOT EXISTS lookup_notification_statuses (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE,
+    code VARCHAR(20) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO lookup_notification_statuses (name_ar, code) VALUES
+('جديد', 'NEW'),
+('قيد الإرسال', 'SENDING'),
+('تم الإرسال', 'SENT'),
+('فشل', 'FAILED'),
+('مقروء', 'READ');
 -- 2. القوالب الذكية (Templates)
 CREATE TABLE IF NOT EXISTS notification_templates (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

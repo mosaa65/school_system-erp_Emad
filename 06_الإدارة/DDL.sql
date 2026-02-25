@@ -10,6 +10,45 @@
 -- التاريخ: 2026-01-16
 
 -- =============================================================================
+-- القسم 0: الجداول المرجعية (Lookups)
+-- =============================================================================
+
+CREATE TABLE IF NOT EXISTS lookup_meeting_types (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lookup_meeting_statuses (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lookup_facility_types (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lookup_competition_categories (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lookup_maintenance_statuses (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lookup_visitor_sources (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lookup_incident_target_types (
+    id TINYINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name_ar VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================================================
 -- القسم 1: الاجتماعات والقرارات (Meetings & Governance)
 -- =============================================================================
 
